@@ -61,7 +61,7 @@
   home-manager.users.damir = ./home.nix;
 
   # setting my time zone
-  time.timeZone = "Europe/Moscow";
+  time.timeZone = "Europe/Berlin";
 
   # hardware stuff
   services.framework-control.enable = true;
