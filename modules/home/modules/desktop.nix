@@ -63,8 +63,11 @@ in {
         lib.attrNames settings
       );
       theme = {
-        name = "Terafox";
-        package = pkgs.nightfox-gtk-theme;
+        name = "Nightfox-Dark-Terafox";
+        package = pkgs.nightfox-gtk-theme.override {
+          colorVariants = [ "dark" ];
+          tweakVariants = [ "terafox" ];
+        };
       };
     in {
       enable = true;
