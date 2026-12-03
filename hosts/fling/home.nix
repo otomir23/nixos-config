@@ -17,6 +17,7 @@
 
     packages = with pkgs; [
       # music
+      ableton-live
       tidaLuna
       easyeffects
       # art
