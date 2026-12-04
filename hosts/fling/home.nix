@@ -1,4 +1,8 @@
 { pkgs, ... }: {
+  imports = [
+    ./kanshi.nix
+  ];
+
   modules = {
     shell.enable = true;
     development.enable = true;
