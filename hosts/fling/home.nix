@@ -33,6 +33,7 @@
       ffmpeg
       # chat
       vesktop
+      discord-phoenix
       yukigram
       # gaming
       prismlauncher
