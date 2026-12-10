@@ -12,7 +12,19 @@
 
   proxy-groups = [
     {
-      name = "VPN";
+      name = "GLOBAL";
+      type = "select";
+      include-all = true;
+      proxies = [ "DIRECT" ];
+    }
+    {
+      name = "RUSSIA";
+      type = "select";
+      include-all = true;
+      proxies = [ "DIRECT" ];
+    }
+    {
+      name = "TORRENT";
       type = "select";
       include-all = true;
       proxies = [ "DIRECT" ];
@@ -68,11 +80,21 @@
   };
 
   rules = [
+    # local
     "GEOIP,lan,DIRECT,no-resolve"
-    "RULE-SET,geosite-ru,DIRECT"
-    "RULE-SET,geoip-ru,DIRECT"
-    "PROCESS-NAME-WILDCARD,cs2*,DIRECT"
-    "PROCESS-NAME-WILDCARD,*torrent*,DIRECT"
-    "MATCH,VPN"
+
+    # torrent
+    "PROCESS-NAME-WILDCARD,*torrent*,TORRENT"
+    "DOMAIN-KEYWORD,tracker,TORRENT"
+    "DOMAIN-KEYWORD,announce,TORRENT"
+    "DOMAIN-KEYWORD,torrent,TORRENT"
+    "DST-PORT,6881-6999,TORRENT"
+
+    # russia
+    "RULE-SET,geosite-ru,RUSSIA"
+    "RULE-SET,geoip-ru,RUSSIA"
+
+    # else
+    "MATCH,GLOBAL"
   ];
 }
