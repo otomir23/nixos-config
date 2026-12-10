@@ -9,7 +9,7 @@
     inherit pnpm;
     fetchPnpmDeps = { ... }@params: fetchPnpmDeps (params // {
       inherit pnpm;
-      hash = "sha256-i4a9Vh10Ri8kBlXGnn59PI8I0AZJhZa8KuPcOdhKxVA=";
+      hash = "sha256-b+8XHzitHRDjd4lF9WGROPpkOmqJSMyZY88laXn2+mc=";
     });
   };
   linuxPkg = tidal-hifi.overrideAttrs (oldAttrs: {
