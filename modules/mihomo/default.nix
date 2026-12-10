@@ -19,6 +19,21 @@ in {
     };
   };
   config = lib.mkIf cfg.enable {
+    environment.systemPackages = [
+      (pkgs.makeDesktopItem {
+        name = "mihomo-webui";
+        desktopName = "Mihomo WebUI";
+        comment = "Web dashboard to manage Mihomo proxy";
+        exec = "xdg-open http://localhost:9090/ui";
+        terminal = false;
+        categories = [
+          "Utility"
+          "System"
+        ];
+        startupNotify = true;
+      })
+    ];
+
     services.mihomo = {
       enable = true;
       configFile = runtimeConfig;
