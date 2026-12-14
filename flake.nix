@@ -29,8 +29,8 @@
       url = "github:otomir23/ligma";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    ableton-linux = {
-      url = "github:shibco/ableton-linux";
+    ableton = {
+      url = "github:notusknot/linux-native-ableton/nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     musnix = {
@@ -48,6 +48,7 @@
     };
     baseOverlays = [
       inputs.ligma.overlays.default
+      inputs.ableton.overlays.default
     ];
 
     # list of all shared NixOS modules
@@ -65,6 +66,7 @@
         inputs.home-manager.nixosModules.home-manager
         inputs.bunny.nixosModules.bunny
         inputs.musnix.nixosModules.musnix
+        inputs.ableton.nixosModules.default
 
         # overlays
         ({ ... }: {

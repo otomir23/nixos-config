@@ -9,9 +9,9 @@ in {
   tidaLuna = callPackage ./tidaluna.nix {
     injections = inputs.tidaLuna.packages.${system};
   };
-  ableton-live = callPackage ./ableton-live.nix {
-    ableton-linux = inputs.ableton-linux.packages.${system}.default;
-  };
+  ableton-patcher = callPackage ./ableton-patcher.nix {};
+  ableton-live-12 = callPackage ./ableton-live-patched.nix { ableton-live = prev.ableton-live-12; };
+  ableton-live-11 = callPackage ./ableton-live-patched.nix { ableton-live = prev.ableton-live-11; };
   discord-phoenix = callPackage ./discord-phoenix.nix {};
 
   # packages from flakes that dont provide their own overlay

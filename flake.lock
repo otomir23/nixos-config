@@ -1,22 +1,23 @@
 {
   "nodes": {
-    "ableton-linux": {
+    "ableton": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1792921922,
-        "narHash": "sha256-+3TFSM+WVkaAb+lb6Xs3KoHJdMHY6t+pLyLJliB98Z0=",
-        "owner": "shibco",
-        "repo": "ableton-linux",
-        "rev": "1b1f596d17bb86675117f2ec315acd21b143e88c",
+        "lastModified": 1795995114,
+        "narHash": "sha256-MhCWhwuBHz82F4WSO0lRWP2Mj3Q6l3Ux525bvEhbH4I=",
+        "owner": "notusknot",
+        "repo": "linux-native-ableton",
+        "rev": "0b7e544fbf2547718c6aca2a9465208f8b4959fe",
         "type": "github"
       },
       "original": {
-        "owner": "shibco",
-        "repo": "ableton-linux",
+        "owner": "notusknot",
+        "ref": "nix-flake",
+        "repo": "linux-native-ableton",
         "type": "github"
       }
     },
@@ -192,7 +193,7 @@
     },
     "root": {
       "inputs": {
-        "ableton-linux": "ableton-linux",
+        "ableton": "ableton",
         "bunny": "bunny",
         "helium-nix": "helium-nix",
         "home-manager": "home-manager",

@@ -91,8 +91,13 @@
     SleepOperation = "suspend-then-hibernate suspend";
   };
 
-  # KDE Connect
-  programs.kdeconnect.enable = true;
+  programs = {
+    kdeconnect.enable = true;
+    ableton-live = {
+      enable = true;
+      package = pkgs.ableton-live-12;
+    };
+  };
 
   # [!] read doc before changing
   system.stateVersion = "26.05";

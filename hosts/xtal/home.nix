@@ -23,7 +23,10 @@
       jetbrains.webstorm
       jetbrains.idea
       # music
-      ableton-live
+      wineWow64Packages.yabridge
+      yabridge
+      yabridgectl
+      winetricks
       bitwig-studio
       tidaLuna
       easyeffects

@@ -23,7 +23,7 @@
   ];
   providers = {
     applications.entrypoints = {
-      ableton-live.alias = "ableton";
+      ableton-live-12.alias = "ableton";
       helium.alias = "browser";
       "io.github.yukigram".alias = "telegram";
       vesktop.alias = "discord";

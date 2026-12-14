@@ -64,9 +64,13 @@
   powerManagement.cpuFreqGovernor = "performance";
   services.udev.packages = [ pkgs.keychron-udev-rules ];
 
-  # KDE Connect
-  programs.kdeconnect.enable = true;
-
+  programs = {
+    kdeconnect.enable = true;
+    ableton-live = {
+      enable = true;
+      package = pkgs.ableton-live-12;
+    };
+  };
   # [!] read doc before changing
   system.stateVersion = "25.05";
 }

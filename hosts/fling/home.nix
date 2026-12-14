@@ -21,7 +21,10 @@
 
     packages = with pkgs; [
       # music
-      ableton-live
+      wineWow64Packages.yabridge
+      yabridge
+      yabridgectl
+      winetricks
       tidaLuna
       easyeffects
       # art
