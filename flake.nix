@@ -43,10 +43,12 @@
     supportedSystems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
 
     # overlay with custom packages from this repo that i maintain
-    mkPackages = (import ./packages) {
+    customPackagesOverlay = (import ./packages) {
       inherit inputs;
     };
-    customPackagesOverlay = (final: prev: mkPackages final);
+    baseOverlays = [
+      inputs.ligma.overlays.default
+    ];
 
     # list of all shared NixOS modules
     sharedModules = map (file: ./modules/${file}) (attrNames (readDir ./modules));
@@ -66,10 +68,7 @@
 
         # overlays
         ({ ... }: {
-          nixpkgs.overlays = [
-            inputs.ligma.overlays.default
-            customPackagesOverlay
-          ];
+          nixpkgs.overlays = baseOverlays ++ [ customPackagesOverlay ];
         })
 
         # dynamic per-host modules
@@ -93,9 +92,23 @@
 
     vmPackages = listToAttrs (map (hostname: { name = "${hostname}-vm"; value = createVM hostname; }) hostnames);
   in {
-    packages = listToAttrs (map (system: {
+    packages = listToAttrs (map (system: let
+      pkgs = import nixpkgs {
+        inherit system;
+        overlays = baseOverlays ++ [
+          (final: prev: let
+            # extracting results from the custom packages overlay
+            result = customPackagesOverlay final prev;
+          in result // {
+            # saving the raw overlay result to pkgs
+            _customPackages = result;
+          })
+        ];
+      };
+      customPackages = pkgs._customPackages;
+    in {
       name = system;
-      value = vmPackages // (mkPackages nixpkgs.legacyPackages.${system});
+      value = vmPackages // customPackages;
     }) supportedSystems);
     nixosConfigurations = listToAttrs (map (hostname: {
       name = hostname;
