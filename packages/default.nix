@@ -12,6 +12,7 @@ in {
   ableton-patcher = callPackage ./ableton-patcher.nix {};
   ableton-live-12 = callPackage ./ableton-live-patched.nix { ableton-live = prev.ableton-live-12; };
   ableton-live-11 = callPackage ./ableton-live-patched.nix { ableton-live = prev.ableton-live-11; };
+  yabridge = callPackage ./yabridge.nix { yabridge = prev.yabridge; };
   discord-phoenix = callPackage ./discord-phoenix.nix {};
 
   # packages from flakes that dont provide their own overlay
