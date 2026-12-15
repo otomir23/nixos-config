@@ -23,6 +23,20 @@ in {
       enable = true;
       rtcqs.enable = true;
     };
+    security.pam.loginLimits = lib.mkIf (!cfg.performance) [
+      {
+        domain = "@audio";
+        item = "memlock";
+        type = "-";
+        value = "unlimited";
+      }
+      {
+        domain = "@audio";
+        item = "rtprio";
+        type = "-";
+        value = "95";
+      }
+    ];
     boot.kernelParams = lib.mkIf cfg.performance [ "threadirqs" "iommu=pt" ];
     environment.systemPackages = with pkgs; [
       wiremix

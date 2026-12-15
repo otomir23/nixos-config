@@ -55,7 +55,7 @@
   users.users.damir = {
     isNormalUser = true;
     description = "Damir Modyarov";
-    extraGroups = [ "wheel" ];
+    extraGroups = [ "wheel" "audio" ];
     shell = pkgs.fish;
   };
   home-manager.users.damir = ./home.nix;
