@@ -11,11 +11,6 @@
 
   overview.backdrop-color = "#101010";
 
-  layer-rule = {
-    match._props.namespace = "^awww-daemon$";
-    place-within-backdrop = true;
-  };
-
   layout = {
     background-color = "transparent";
     gaps = 8;

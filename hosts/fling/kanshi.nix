@@ -1,5 +1,4 @@
-# todo: `awww restore` doesn't actually work beceause i have cahce off. i need to either turn it on or somehow make restoration work without cache.
-{ pkgs, lib, ... }: {
+{ ... }: {
   services.kanshi = {
     enable = true;
     systemdTarget = "graphical-session.target";
@@ -21,9 +20,6 @@
       {
         profile = {
           name = "undocked";
-          exec = [
-            "${lib.getExe pkgs.awww} restore"
-          ];
           outputs = [
             {
               criteria = "eDP-1";
@@ -35,9 +31,6 @@
       {
         profile = {
           name = "docked";
-          exec = [
-            "${lib.getExe pkgs.awww} restore"
-          ];
           outputs = [
             {
               criteria = "eDP-1";

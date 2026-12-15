@@ -34,7 +34,7 @@ in {
     };
 
     modules = {
-      awww.enable = true;
+      wpaperd.enable = true;
       niri.enable = true;
       ghostty.enable = true;
       mako.enable = true;
