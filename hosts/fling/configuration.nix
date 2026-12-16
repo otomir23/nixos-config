@@ -15,7 +15,12 @@
     home.enable = true;
     desktop.enable = true;
     printing.enable = true;
-    audio.enable = true;
+    audio = {
+      enable = true;
+      unauthDeviesOnSuspend = [
+        "2708:0008" # Audient iD14
+      ];
+    };
     bluetooth.enable = true;
     steam.enable = true;
     tailscale.enable = true;
@@ -75,6 +80,7 @@
     powertop.enable = true;
     cpuFreqGovernor = "powersave";
   };
+  services.udev.packages = [ pkgs.keychron-udev-rules ];
 
   # hibernation. i have 64 gb ram so i have to reserve 72 gb :c
   swapDevices = [ {

@@ -15,6 +15,9 @@
     audio = {
       enable = true;
       performance = true;
+      unauthDeviesOnSuspend = [
+        "2708:0008" # Audient iD14
+      ];
     };
     bluetooth.enable = true;
     steam.enable = true;

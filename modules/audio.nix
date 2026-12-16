@@ -8,6 +8,12 @@ in {
       default = false;
       type = lib.types.bool;
     };
+    # dirty hack for Audient iD14 losing its right channel after sleep: deauthing it rignt before sleep
+    unauthDeviesOnSuspend = lib.mkOption {
+      description = "List of USB audo device IDs that need to be unauthed before suspend and reauthed after.";
+      default = [];
+      type = lib.types.listOf (lib.types.strMatching "[0-9a-f]{4}:[0-9a-f]{4}");
+    };
   };
   config = lib.mkIf cfg.enable {
     services.pulseaudio.enable = false;
@@ -38,6 +44,27 @@ in {
       }
     ];
     boot.kernelParams = lib.mkIf cfg.performance [ "threadirqs" "iommu=pt" ];
+    powerManagement = lib.mkIf (cfg.unauthDeviesOnSuspend != []) (let
+      setUsbAuthorized = pkgs.writers.writeNu "usb-audio-set-authorized" ''
+        const targets = ${builtins.toJSON cfg.unauthDeviesOnSuspend}
+
+        def main [value: string] {
+          for dev in (ls /sys/bus/usb/devices | get name) {
+            let vendor = try { open $"($dev)/idVendor" | str trim } catch { continue }
+            let product = try { open $"($dev)/idProduct" | str trim } catch { continue }
+            let id = $"($vendor):($product)"
+
+            if $id in $targets {
+              print $"usb-audio-set-authorized[nixos-config/modules/audio]: set authorized=($value) for ($id) at ($dev)"
+              try { $value | save -f $"($dev)/authorized" }
+            }
+          }
+        }
+      '';
+    in {
+      powerDownCommands = "${setUsbAuthorized} 0";
+      resumeCommands = "${setUsbAuthorized} 1";
+    });
     environment.systemPackages = with pkgs; [
       wiremix
     ];
