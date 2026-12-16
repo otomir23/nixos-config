@@ -37,6 +37,10 @@
       url = "github:musnix/musnix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    discord-phoenix = {
+      url = "github:efetutorial/discord-phoenix-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs = { self, nixpkgs, ... }@inputs: with builtins; let
     # list of supported systems for VMs, other packages and devshells (best-effort, not guaranteed)
@@ -49,6 +53,7 @@
     baseOverlays = [
       inputs.ligma.overlays.default
       inputs.ableton.overlays.default
+      inputs.discord-phoenix.overlays.default
     ];
 
     # list of all shared NixOS modules
