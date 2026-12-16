@@ -4,6 +4,7 @@
   settings = lib.recursiveUpdate (import ./settings.nix) cfg.settings;
   sharedConfig = yamlFormat.generate "mihomo.yml" settings;
   runtimeConfig = "/run/mihomo/config.yaml";
+  writeNu = pkgs.writers.writeNu;
 in {
   options.modules.mihomo = {
     enable = lib.mkEnableOption "mihomo tun & webui";
@@ -53,19 +54,6 @@ in {
       description = "Merge Mihomo configurations";
       partOf = [ "mihomo.service" ];
       unitConfig.RequiresMountsFor = [ cfg.proxyProvidersFile ];
-      script = let
-        yq = lib.getExe pkgs.yq-go;
-      in ''
-        if [ ! -f "$CREDENTIALS_DIRECTORY/proxy-providers.yaml" ]; then
-          echo "Missing proxy-provider.yaml file" >&2
-          exit 1
-        fi
-
-        ${yq} eval-all \
-          'select(fileIndex == 0) * (select(fileIndex == 1) | pick(["proxy-providers"]))' \
-          ${sharedConfig} "$CREDENTIALS_DIRECTORY/proxy-providers.yaml" \
-          > ${runtimeConfig}
-      '';
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
@@ -75,6 +63,11 @@ in {
         LoadCredential = "proxy-providers.yaml:${cfg.proxyProvidersFile}";
         ProtectHome = true;
         ProtectSystem = "strict";
+        ExecStart = writeNu "merge-mihomo-configs" ''
+          open ${sharedConfig}
+            | merge deep (open ($env.CREDENTIALS_DIRECTORY | path join "proxy-providers.yaml") | select proxy-providers)
+            | save --force ${runtimeConfig}
+        '';
       };
     };
 
